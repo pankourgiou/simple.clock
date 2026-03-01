@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Supervisory Signal Clock</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+}
+
+/* Clock Container */
+.clock {
+    position: relative;
+    width: 90vmin;
+    height: 90vmin;
+    background: url('background.jpg') no-repeat center;
+    background-size: contain;
+}
+
+/* Common hand style */
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    transform: translateX(-50%) rotate(0deg);
+    border-radius: 10px;
+}
+
+/* Hour hand */
+.hour {
+    width: 10px;
+    height: 22%;
+    background: #00ffff;
+    box-shadow: 0 0 20px #00ffff;
+    z-index: 3;
+}
+
+/* Minute hand */
+.minute {
+    width: 6px;
+    height: 32%;
+    background: #00ff00;
+    box-shadow: 0 0 20px #00ff00;
+    z-index: 2;
+}
+
+/* Second hand */
+.second {
+    width: 3px;
+    height: 40%;
+    background: #ff0040;
+    box-shadow: 0 0 25px #ff0040;
+    z-index: 1;
+}
+
+/* Center pivot */
+.center-dot {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    box-shadow: 0 0 20px white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock">
+    <div class="hand hour" id="hour"></div>
+    <div class="hand minute" id="minute"></div>
+    <div class="hand second" id="second"></div>
+    <div class="center-dot"></div>
+</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    const seconds = now.getSeconds() + now.getMilliseconds() / 1000;
+    const minutes = now.getMinutes() + seconds / 60;
+    const hours = (now.getHours() % 12) + minutes / 60;
+
+    const secondDeg = seconds * 6;
+    const minuteDeg = minutes * 6;
+    const hourDeg = hours * 30;
+
+    document.getElementById("second").style.transform =
+        `translateX(-50%) rotate(${secondDeg}deg)`;
+
+    document.getElementById("minute").style.transform =
+        `translateX(-50%) rotate(${minuteDeg}deg)`;
+
+    document.getElementById("hour").style.transform =
+        `translateX(-50%) rotate(${hourDeg}deg)`;
+
+    requestAnimationFrame(updateClock);
+}
+
+updateClock();
+</script>
+
+</body>
+</html>
