@@ -1,0 +1,1 @@
+Use this file as it is named copy-paste the code and save it as .html file double click the file and voila! a full working supervisory signal clock!![background](https://github.com/user-attachments/assets/29ef80d0-fab7-4d81-8336-16a73c40b4a0)
